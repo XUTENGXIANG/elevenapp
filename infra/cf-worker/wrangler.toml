@@ -1,0 +1,7 @@
+name = "elevenapp-update"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+# 部署后 Worker 挂在 https://elevenapp-update.<账号>.workers.dev
+# 但国内访问 workers.dev 不稳定，正式使用前必须绑自定义域名（见 README）
+workers_dev = true

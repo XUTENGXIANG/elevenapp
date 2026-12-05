@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AppShell, type Route } from './components/AppShell'
+import { UpdatePrompt } from './components/UpdatePrompt'
 import { NotesPage } from './features/notes/NotesPage'
 import { ScanPage } from './features/scan/ScanPage'
 import { TodosPage } from './features/todos/TodosPage'
@@ -28,6 +29,7 @@ export default function App({ osCapabilities }: { osCapabilities: OsCapabilities
   return (
     <AppShell route={route} onRouteChange={setRoute} osCapabilities={osCapabilities}>
       {route === 'notes' ? <NotesPage /> : route === 'todos' ? <TodosPage /> : <ScanPage />}
+      <UpdatePrompt />
     </AppShell>
   )
 }

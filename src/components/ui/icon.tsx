@@ -24,6 +24,7 @@ export type IconName =
   | 'edit'
   | 'logout'
   | 'image'
+  | 'download'
   | 'refresh'
 
 const paths: Record<IconName, ReactNode> = {
@@ -111,6 +112,13 @@ const paths: Record<IconName, ReactNode> = {
       <rect x="3" y="5" width="18" height="14" rx="2" />
       <circle cx="8.5" cy="10" r="1.5" />
       <path d="M21 16l-5-5-6 6" />
+    </>
+  ),
+  download: (
+    <>
+      <path d="M12 4v10" />
+      <path d="M8 11l4 4 4-4" />
+      <path d="M5 19h14" />
     </>
   ),
   refresh: (
