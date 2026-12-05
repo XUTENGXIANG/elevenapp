@@ -51,12 +51,16 @@ function parseArgs(argv) {
   return args
 }
 
-function run(cmd, cmdArgs, extraEnv = {}) {
+/**
+ * Windows 上 npx / gh 是 .cmd 包装，必须过 shell；git 是真正的 exe，
+ * 走 shell 反而会把 `-m "release: v0.2.0"` 里的空格拆成两个参数（pathspec 报错）。
+ */
+function run(cmd, cmdArgs, { env = {}, shell = false } = {}) {
   execFileSync(cmd, cmdArgs, {
     cwd: ROOT,
     stdio: 'inherit',
-    env: { ...process.env, ...extraEnv },
-    shell: process.platform === 'win32',
+    env: { ...process.env, ...env },
+    shell,
   })
 }
 
@@ -134,7 +138,10 @@ function main() {
     }
 
     console.log('--- 构建 arm64 安装包 ---')
-    run('npx', ['tauri', 'android', 'build', '--apk', '--target', 'aarch64'], env)
+    run('npx', ['tauri', 'android', 'build', '--apk', '--target', 'aarch64'], {
+      env,
+      shell: true,
+    })
 
     if (!existsSync(APK_OUT)) throw new Error(`构建没有产出 APK：${APK_OUT}`)
 
@@ -168,18 +175,22 @@ function main() {
     }
 
     console.log('--- 创建 Release ---')
-    run('gh', [
-      'release',
-      'create',
-      `v${version}`,
-      dest,
-      join(RELEASE_DIR, 'latest.json'),
-      '--title',
-      `ElevenApp v${version}`,
-      '--notes',
-      manifest.notes,
-      '--latest',
-    ])
+    run(
+      'gh',
+      [
+        'release',
+        'create',
+        `v${version}`,
+        dest,
+        join(RELEASE_DIR, 'latest.json'),
+        '--title',
+        `ElevenApp v${version}`,
+        '--notes',
+        manifest.notes,
+        '--latest',
+      ],
+      { shell: true },
+    )
 
     console.log(`\n完成：https://github.com/${OWNER}/${REPO}/releases/tag/v${version}\n`)
     console.log('客户端最迟 5 分钟（提示词缓存/CDN 缓存）内能检测到；首次启动即检查。')

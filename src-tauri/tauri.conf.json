@@ -42,7 +42,9 @@
   },
   "plugins": {
     "sql": {
-      "preload": ["sqlite:elevenapp.db"]
+      "preload": [
+        "sqlite:elevenapp.db"
+      ]
     }
   }
 }
