@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "ElevenApp",
+        "url": "http://localhost:1420",
+        "width": 1280,
+        "height": 820,
+        "resizable": true,
+        "decorations": true,
+        "transparent": false,
+        "shadow": false,
+        "center": true
+      }
+    ]
+  }
+}

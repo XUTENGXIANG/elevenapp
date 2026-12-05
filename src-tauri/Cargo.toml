@@ -1,0 +1,28 @@
+[package]
+name = "elevenapp"
+version = "0.1.0"
+description = "ElevenApp personal cross-platform app"
+authors = ["Eleven"]
+edition = "2021"
+
+[lib]
+name = "elevenapp_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-sql = { version = "2", features = ["sqlite"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# 仅用于在 127.0.0.1 上托管打包后的前端资源。
+# 见 lib.rs 里 start_frontend_server 的说明：这是让 WebView 的 Origin
+# 落在云服务白名单（localhost）上的唯一办法。
+tiny_http = "0.12"
+
+# Windows 专属：只用于读取 CurrentBuildNumber 判断是否支持 Mica。
+# 复用 Tauri 已经锁定的 windows 0.62.2，不引入第二个大版本。
+[target.'cfg(target_os = "windows")'.dependencies]
+windows = { version = "0.62.2", features = ["Win32_Foundation", "Win32_System_Registry"] }

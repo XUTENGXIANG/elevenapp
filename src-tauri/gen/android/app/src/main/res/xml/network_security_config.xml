@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  只给本机回环地址放行明文 HTTP。
+
+  为什么要放行：云服务按 Origin 精确匹配，只认 http://localhost:<端口>。
+  Android WebView 默认 Origin 是 http://tauri.localhost，会被 403。
+  所以前端由 App 内的 127.0.0.1:1420 静态服务提供，窗口从 localhost 加载。
+  其余任何域名仍然禁止明文，避免把整个 App 的网络策略放开。
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">localhost</domain>
+        <domain includeSubdomains="false">127.0.0.1</domain>
+    </domain-config>
+</network-security-config>
