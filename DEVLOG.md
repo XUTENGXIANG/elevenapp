@@ -16,6 +16,14 @@
 
 ---
 
+## 2026-12-06 02:25 — 废弃 GitHub Release 在线更新方案
+
+- **【已完成】** 用户已有其他更新方案，按「全部清掉 + 仓库保留公开」收尾：`gh release delete v0.2.0 --yes --cleanup-tag` 删掉唯一 Release，本地 tag 一并清掉；远程现在既无 Release 也无 tag。
+- **【已完成】** 移除代码：`src-tauri/src/updater.rs`（ureq 流式下载 + sha256 + JNI 调 Kotlin）、`ApkInstaller.kt`（FileProvider + 安装 Intent）、`src/lib/updater.ts`、`src/components/UpdatePrompt.tsx`、`scripts/release.mjs`、`infra/cf-worker/`；`AndroidManifest.xml` 撤掉 `REQUEST_INSTALL_PACKAGES`；`Cargo.toml` 撤掉 `ureq` / `sha2` / `hex` / `jni`；版本号退回 0.1.0。
+- **【已完成】** 回退后三端验证：`npm run build` 产物的 hash 回到移除前的 `index-CfBtaI4A.js`，桌面 `cargo check` 与 `aarch64-linux-android` 交叉 check 均通过。改动以 `revert:` 单提交推上 main，历史里仍能查到当时实现（`be1f3ac`）。
+- **【待办】** 等新更新方案落地；届时确认它是否也需要签名一致 + versionCode 递增这两个硬约束。
+- **【问题】** 发版脚本踩了两处 Windows 坑：① `execFileSync` 加 `shell: true` 时多行中文说明与 `-m "release: v0.2.0"` 里的空格会被拆成多个参数，git 报 `pathspec did not match`；② `gh release create --notes <多行>` 同理。结论：真 exe（git / gh）一律 `shell: false`，多行说明写文件走 `--notes-file`。
+
 ## 2026-12-06 01:50 — 提示词接入云端：改提示词不再发版
 
 - **【已完成】** 新建云表 `prompts`（主键 `(key, version)`，`active` 标记生效版本）；`GRANT SELECT TO authenticated, anon`，并显式 `REVOKE ALL` 收掉新建表默认继承的 DML 权限；RLS 策略 `prompts_read_active` 只放行 active 行。
