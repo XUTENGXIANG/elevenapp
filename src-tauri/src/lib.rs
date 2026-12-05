@@ -1,8 +1,6 @@
 use serde::Serialize;
 use tauri_plugin_sql::{Builder, Migration, MigrationKind};
 
-mod updater;
-
 fn migrations() -> Vec<Migration> {
     vec![Migration {
         version: 1,
@@ -240,14 +238,7 @@ pub fn run() {
             start_frontend_server(app.handle().clone());
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![
-            set_glass_bg,
-            get_os_capabilities,
-            updater::apk_download,
-            updater::apk_install,
-            updater::apk_can_install,
-            updater::apk_open_install_settings
-        ])
+        .invoke_handler(tauri::generate_handler![set_glass_bg, get_os_capabilities])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }
